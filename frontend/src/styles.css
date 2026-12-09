@@ -1,0 +1,54 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "Pretendard", "Malgun Gothic", system-ui, sans-serif;
+  background: #f4f6fa;
+  color: #1f2937;
+}
+.card {
+  max-width: 420px;
+  margin: 80px auto;
+  padding: 32px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+.page { max-width: 960px; margin: 0 auto; padding: 24px; }
+h1, h2 { margin: 0 0 20px; }
+label { display: block; margin-bottom: 14px; font-size: 14px; }
+input {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 14px;
+}
+button {
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 8px;
+  background: #2563eb;
+  color: #fff;
+  font-size: 14px;
+  cursor: pointer;
+}
+button:disabled { background: #cbd5e1; cursor: not-allowed; }
+button.secondary { background: #64748b; }
+.card button[type="submit"] { width: 100%; margin-top: 4px; }
+.links { margin-top: 16px; text-align: center; font-size: 14px; }
+.error { color: #b91c1c; margin: 0 0 14px; font-size: 14px; }
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+.topbar .user { font-weight: bold; }
+.toolbar { display: flex; gap: 8px; margin-bottom: 16px; align-items: center; }
+.toolbar input { margin-top: 0; flex: 1; }
+table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 8px; }
+th, td { padding: 10px 12px; border-bottom: 1px solid #e5e7eb; text-align: left; font-size: 14px; }
+.empty { padding: 24px; text-align: center; color: #6b7280; }
+.actions { display: flex; gap: 6px; }
