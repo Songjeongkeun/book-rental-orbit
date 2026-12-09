@@ -1,0 +1,157 @@
+{
+  "criteria": [
+    {
+      "id": "AC-001-01",
+      "feature_id": "FEAT-001",
+      "kind": "정상",
+      "condition": "아이디, 비밀번호, 이름을 올바르게 입력하면 계정이 만들어지고 로그인 화면으로 이동한다.",
+      "source": "release_scope.features[0].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-001-02",
+      "feature_id": "FEAT-001",
+      "kind": "정상",
+      "condition": "이미 있는 아이디로 가입하면 계정이 만들어지지 않고 \"이미 사용 중인 아이디입니다\"라고 나타난다.",
+      "source": "release_scope.features[0].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-001-03",
+      "feature_id": "FEAT-001",
+      "kind": "정상",
+      "condition": "비밀번호가 8자보다 짧으면 계정이 만들어지지 않는다.",
+      "source": "release_scope.features[0].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-002-01",
+      "feature_id": "FEAT-002",
+      "kind": "정상",
+      "condition": "아이디와 비밀번호가 맞으면 도서 목록 화면으로 이동하고 화면 위에 내 이름이 나타난다.",
+      "source": "release_scope.features[1].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-002-02",
+      "feature_id": "FEAT-002",
+      "kind": "정상",
+      "condition": "아이디나 비밀번호가 틀리면 \"아이디 또는 비밀번호가 맞지 않습니다\"라고 나타난다.",
+      "source": "release_scope.features[1].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-002-03",
+      "feature_id": "FEAT-002",
+      "kind": "정상",
+      "condition": "로그아웃하면 로그인 화면으로 이동하고, 로그인하지 않은 상태로 도서 목록 주소에 들어가면 로그인 화면으로 이동한다.",
+      "source": "release_scope.features[1].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-003-01",
+      "feature_id": "FEAT-003",
+      "kind": "정상",
+      "condition": "목록에 등록된 모든 책이 제목, 저자, 대여 상태와 함께 나타난다.",
+      "source": "release_scope.features[2].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-003-02",
+      "feature_id": "FEAT-003",
+      "kind": "정상",
+      "condition": "검색어를 입력하면 제목에 그 글자가 들어 있는 책만 나타난다.",
+      "source": "release_scope.features[2].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-003-03",
+      "feature_id": "FEAT-003",
+      "kind": "정상",
+      "condition": "검색 결과가 없으면 \"찾는 책이 없습니다\"라고 나타난다.",
+      "source": "release_scope.features[2].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-004-01",
+      "feature_id": "FEAT-004",
+      "kind": "정상",
+      "condition": "제목과 저자를 입력해 등록하면 목록에 '대여 가능' 상태로 나타난다.",
+      "source": "release_scope.features[3].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-004-02",
+      "feature_id": "FEAT-004",
+      "kind": "정상",
+      "condition": "제목이 비어 있으면 등록되지 않는다.",
+      "source": "release_scope.features[3].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-005-01",
+      "feature_id": "FEAT-005",
+      "kind": "정상",
+      "condition": "대여 가능한 책을 빌리면 상태가 '대여 중'으로 바뀌고 빌린 사람(로그인한 직원의 이름)과 반납 예정일이 나타난다.",
+      "source": "release_scope.features[4].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-005-02",
+      "feature_id": "FEAT-005",
+      "kind": "정상",
+      "condition": "반납 예정일은 빌린 날에서 14일 뒤다.",
+      "source": "release_scope.features[4].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-005-03",
+      "feature_id": "FEAT-005",
+      "kind": "정상",
+      "condition": "이미 대여 중인 책은 빌릴 수 없다.",
+      "source": "release_scope.features[4].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-006-01",
+      "feature_id": "FEAT-006",
+      "kind": "정상",
+      "condition": "내가 빌린 책을 반납하면 상태가 '대여 가능'으로 바뀐다.",
+      "source": "release_scope.features[5].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-006-02",
+      "feature_id": "FEAT-006",
+      "kind": "정상",
+      "condition": "다른 사람이 빌린 책에는 반납 버튼이 나타나지 않고, 반납 요청을 보내도 처리되지 않는다.",
+      "source": "release_scope.features[5].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-006-03",
+      "feature_id": "FEAT-006",
+      "kind": "정상",
+      "condition": "반납한 책은 다른 사람이 다시 빌릴 수 있다.",
+      "source": "release_scope.features[5].done_criteria",
+      "origin": "명시",
+      "required": true
+    }
+  ]
+}
