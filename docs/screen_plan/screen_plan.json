@@ -1,0 +1,364 @@
+{
+  "project_id": "P14",
+  "supported_platforms": [
+    "PC 웹 브라우저"
+  ],
+  "screens": [
+    {
+      "screen_id": "SCR-001",
+      "name": "로그인",
+      "related_features": [
+        "FEAT-002"
+      ],
+      "elements": [
+        {
+          "type": "text",
+          "label": "로그인",
+          "state": null,
+          "action": null,
+          "condition": null
+        },
+        {
+          "type": "input",
+          "label": "아이디",
+          "state": null,
+          "action": "아이디 입력",
+          "condition": "영문 소문자와 숫자 4~20자, 앞뒤 공백은 제외하고 검사"
+        },
+        {
+          "type": "input",
+          "label": "비밀번호",
+          "state": null,
+          "action": "비밀번호 입력 (마스킹 표시)",
+          "condition": "8~64자"
+        },
+        {
+          "type": "button",
+          "label": "로그인",
+          "state": null,
+          "action": "아이디와 비밀번호가 맞으면 도서 목록 화면으로 이동",
+          "condition": null
+        },
+        {
+          "type": "link",
+          "label": "회원가입",
+          "state": null,
+          "action": "회원가입 화면으로 이동",
+          "condition": null
+        },
+        {
+          "type": "message",
+          "label": "아이디 또는 비밀번호가 맞지 않습니다",
+          "state": "login_error",
+          "action": null,
+          "condition": "아이디나 비밀번호가 틀렸을 때만 표시 (어느 쪽이 틀렸는지는 표시하지 않음)"
+        },
+        {
+          "type": "input",
+          "label": "아이디 (입력값 유지)",
+          "state": "login_error",
+          "action": "비밀번호만 다시 입력",
+          "condition": "로그인 실패 시 입력한 아이디는 유지하고 비밀번호를 다시 입력하게 함"
+        }
+      ],
+      "states": [
+        "default",
+        "login_error"
+      ],
+      "next_screens": [
+        "SCR-003",
+        "SCR-002"
+      ],
+      "design_ref": {
+        "figma_url": "https://www.figma.com/design/vCu6gtVeIWJuWf8qXyQkol?node-id=2-61",
+        "node_id": "2:61"
+      }
+    },
+    {
+      "screen_id": "SCR-002",
+      "name": "회원가입",
+      "related_features": [
+        "FEAT-001"
+      ],
+      "elements": [
+        {
+          "type": "text",
+          "label": "회원가입",
+          "state": null,
+          "action": null,
+          "condition": null
+        },
+        {
+          "type": "input",
+          "label": "아이디",
+          "state": null,
+          "action": "아이디 입력",
+          "condition": "영문 소문자와 숫자 4~20자, 앞뒤 공백은 제외하고 검사"
+        },
+        {
+          "type": "input",
+          "label": "비밀번호",
+          "state": null,
+          "action": "비밀번호 입력 (마스킹 표시)",
+          "condition": "8~64자, 8자보다 짧으면 계정이 만들어지지 않음"
+        },
+        {
+          "type": "input",
+          "label": "비밀번호 확인",
+          "state": null,
+          "action": "비밀번호 다시 입력 (마스킹 표시)",
+          "condition": "비밀번호와 같아야 함"
+        },
+        {
+          "type": "input",
+          "label": "이름",
+          "state": null,
+          "action": "이름 입력",
+          "condition": "20자 이하, 필수"
+        },
+        {
+          "type": "button",
+          "label": "가입",
+          "state": null,
+          "action": "입력이 올바르면 계정을 만들고 로그인 화면으로 이동",
+          "condition": null
+        },
+        {
+          "type": "link",
+          "label": "로그인",
+          "state": null,
+          "action": "로그인 화면으로 이동",
+          "condition": null
+        },
+        {
+          "type": "message",
+          "label": "이미 사용 중인 아이디입니다",
+          "state": "duplicate_id_error",
+          "action": null,
+          "condition": "이미 있는 아이디로 가입하려 할 때만 표시"
+        },
+        {
+          "type": "input",
+          "label": "이름 (입력값 유지)",
+          "state": "duplicate_id_error",
+          "action": "다른 아이디를 입력",
+          "condition": "입력한 이름은 유지하고 다른 아이디를 입력하게 함"
+        },
+        {
+          "type": "message",
+          "label": "비밀번호가 서로 다릅니다",
+          "state": "password_mismatch_error",
+          "action": null,
+          "condition": "비밀번호와 비밀번호 확인이 다를 때만 표시"
+        },
+        {
+          "type": "input",
+          "label": "비밀번호 다시 입력",
+          "state": "password_mismatch_error",
+          "action": "비밀번호와 비밀번호 확인을 다시 입력",
+          "condition": "비밀번호를 다시 입력하게 함"
+        }
+      ],
+      "states": [
+        "default",
+        "duplicate_id_error",
+        "password_mismatch_error"
+      ],
+      "next_screens": [
+        "SCR-001"
+      ],
+      "design_ref": {
+        "figma_url": "https://www.figma.com/design/vCu6gtVeIWJuWf8qXyQkol?node-id=2-97",
+        "node_id": "2:97"
+      }
+    },
+    {
+      "screen_id": "SCR-003",
+      "name": "도서 목록",
+      "related_features": [
+        "FEAT-003",
+        "FEAT-005",
+        "FEAT-006",
+        "FEAT-002"
+      ],
+      "elements": [
+        {
+          "type": "text",
+          "label": "로그인한 직원 이름",
+          "state": null,
+          "action": null,
+          "condition": "로그인한 직원만 볼 수 있음, 로그인 세션의 이름을 표시"
+        },
+        {
+          "type": "button",
+          "label": "로그아웃",
+          "state": null,
+          "action": "로그아웃하고 로그인 화면으로 이동",
+          "condition": null
+        },
+        {
+          "type": "text",
+          "label": "도서 목록",
+          "state": null,
+          "action": null,
+          "condition": null
+        },
+        {
+          "type": "input",
+          "label": "검색어 (제목)",
+          "state": null,
+          "action": "제목으로 검색어 입력",
+          "condition": "영문 대소문자 구분 없이 제목에 입력한 글자가 들어 있는 책만 표시"
+        },
+        {
+          "type": "button",
+          "label": "검색",
+          "state": null,
+          "action": "제목에 검색어가 들어 있는 책만 목록에 표시",
+          "condition": null
+        },
+        {
+          "type": "button",
+          "label": "책 등록",
+          "state": null,
+          "action": "도서 등록 화면으로 이동",
+          "condition": null
+        },
+        {
+          "type": "list",
+          "label": "도서 목록 (제목, 저자, 대여 상태, 빌린 사람 이름, 반납 예정일)",
+          "state": "default",
+          "action": null,
+          "condition": "등록된 모든 책을 제목, 저자, 대여 상태와 함께 표시. 빌린 사람 이름과 반납 예정일은 대여 중인 책에만 표시"
+        },
+        {
+          "type": "button",
+          "label": "대여",
+          "state": "default",
+          "action": "로그인한 직원 이름으로 대여 기록 저장, 상태를 대여 중으로 변경, 반납 예정일은 빌린 날부터 14일 뒤",
+          "condition": "대여 상태가 '대여 가능'인 책의 행에서만 활성화"
+        },
+        {
+          "type": "button",
+          "label": "반납",
+          "state": "default",
+          "action": "내가 빌린 책을 반납 처리하고 상태를 대여 가능으로 변경",
+          "condition": "로그인한 직원 본인이 빌린 책의 행에만 표시, 다른 사람이 빌린 책에는 표시하지 않음"
+        },
+        {
+          "type": "message",
+          "label": "찾는 책이 없습니다",
+          "state": "search_empty",
+          "action": null,
+          "condition": "검색 결과가 없을 때만 표시"
+        },
+        {
+          "type": "message",
+          "label": "이미 대여 중인 책입니다",
+          "state": "already_borrowed_error",
+          "action": "목록을 새로 불러와 현재 상태 표시",
+          "condition": "이미 대여 중인 책을 빌리려 했을 때만 표시, 대여 기록은 저장하지 않음"
+        },
+        {
+          "type": "message",
+          "label": "본인이 빌린 책만 반납할 수 있습니다",
+          "state": "not_owner_return_error",
+          "action": "목록을 새로 불러와 현재 상태 표시",
+          "condition": "다른 사람이 빌린 책을 반납하려 했을 때만 표시, 반납 처리하지 않음"
+        },
+        {
+          "type": "message",
+          "label": "저장하지 못했습니다. 다시 시도해 주세요.",
+          "state": "save_failed",
+          "action": "대여 또는 반납을 다시 시도",
+          "condition": "대여나 반납 저장에 실패했을 때만 표시, 책 상태는 바꾸지 않음"
+        }
+      ],
+      "states": [
+        "default",
+        "search_empty",
+        "already_borrowed_error",
+        "not_owner_return_error",
+        "save_failed"
+      ],
+      "next_screens": [
+        "SCR-004",
+        "SCR-001"
+      ],
+      "design_ref": {
+        "figma_url": "https://www.figma.com/design/vCu6gtVeIWJuWf8qXyQkol?node-id=2-182",
+        "node_id": "2:182"
+      }
+    },
+    {
+      "screen_id": "SCR-004",
+      "name": "도서 등록",
+      "related_features": [
+        "FEAT-004"
+      ],
+      "elements": [
+        {
+          "type": "text",
+          "label": "도서 등록",
+          "state": null,
+          "action": null,
+          "condition": null
+        },
+        {
+          "type": "input",
+          "label": "제목",
+          "state": null,
+          "action": "책 제목 입력",
+          "condition": "필수, 100자 이하, 앞뒤 공백은 제외하고 검사"
+        },
+        {
+          "type": "input",
+          "label": "저자",
+          "state": null,
+          "action": "저자 입력",
+          "condition": "선택 입력, 50자 이하"
+        },
+        {
+          "type": "button",
+          "label": "등록",
+          "state": null,
+          "action": "책을 '대여 가능' 상태로 등록하고 도서 목록 화면으로 이동",
+          "condition": "제목이 비어 있으면 등록되지 않음"
+        },
+        {
+          "type": "message",
+          "label": "제목을 입력해 주세요",
+          "state": "title_empty_error",
+          "action": null,
+          "condition": "제목 없이 등록하려 할 때만 표시"
+        },
+        {
+          "type": "input",
+          "label": "저자 (입력값 유지)",
+          "state": "title_empty_error",
+          "action": "제목을 입력",
+          "condition": "입력한 저자는 유지하고 제목을 입력하게 함"
+        },
+        {
+          "type": "message",
+          "label": "저장하지 못했습니다. 다시 시도해 주세요.",
+          "state": "save_failed",
+          "action": "등록을 다시 시도",
+          "condition": "저장에 실패했을 때만 표시, 책은 등록되지 않음"
+        }
+      ],
+      "states": [
+        "default",
+        "title_empty_error",
+        "save_failed"
+      ],
+      "next_screens": [
+        "SCR-003"
+      ],
+      "design_ref": {
+        "figma_url": "https://www.figma.com/design/vCu6gtVeIWJuWf8qXyQkol?node-id=2-568",
+        "node_id": "2:568"
+      }
+    }
+  ]
+}
