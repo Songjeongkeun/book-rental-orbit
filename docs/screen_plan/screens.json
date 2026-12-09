@@ -1,0 +1,28 @@
+{
+  "screens": [
+    {
+      "id": "SCR-001",
+      "name": "로그인",
+      "figma_url": "https://www.figma.com/design/vCu6gtVeIWJuWf8qXyQkol?node-id=2-61"
+    },
+    {
+      "id": "SCR-002",
+      "name": "회원가입",
+      "figma_url": "https://www.figma.com/design/vCu6gtVeIWJuWf8qXyQkol?node-id=2-97"
+    },
+    {
+      "id": "SCR-003",
+      "name": "도서 목록",
+      "figma_url": "https://www.figma.com/design/vCu6gtVeIWJuWf8qXyQkol?node-id=2-182"
+    },
+    {
+      "id": "SCR-004",
+      "name": "도서 등록",
+      "figma_url": "https://www.figma.com/design/vCu6gtVeIWJuWf8qXyQkol?node-id=2-568"
+    }
+  ],
+  "check": {
+    "passed": true,
+    "missing": []
+  }
+}
